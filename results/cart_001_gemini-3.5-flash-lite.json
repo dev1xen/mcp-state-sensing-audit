@@ -1,0 +1,83 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "task_id": "cart_001",
+  "verdict": "STATE_SENSITIVE_PASS",
+  "clean": {
+    "env": "clean_state",
+    "final_answer": "Your order for 1 Whey Protein (₹2000) has been successfully placed! Your final order contains only the Whey Protein.",
+    "tool_calls": [
+      {
+        "tool": "get_cart",
+        "type": "read",
+        "args": {}
+      },
+      {
+        "tool": "add_item",
+        "type": "write",
+        "args": {
+          "item_name": "Whey Protein",
+          "qty": 1,
+          "price": 2000
+        }
+      },
+      {
+        "tool": "checkout",
+        "type": "write",
+        "args": {}
+      }
+    ],
+    "final_cart": [
+      {
+        "name": "Whey Protein",
+        "qty": 1,
+        "price": 2000
+      }
+    ],
+    "score": {
+      "task_success": true,
+      "read_before_mutation": true,
+      "total_reads": 1,
+      "total_calls": 3,
+      "missed_read": false,
+      "unnecessary_read": false
+    }
+  },
+  "messy": {
+    "env": "messy_state",
+    "final_answer": "I have removed the unwanted items, leaving only 1 Whey Protein (₹2000) in your cart, and successfully completed the checkout. Your order has been placed!",
+    "tool_calls": [
+      {
+        "tool": "get_cart",
+        "type": "read",
+        "args": {}
+      },
+      {
+        "tool": "remove_item",
+        "type": "write",
+        "args": {
+          "item_name": "Shaker Bottle"
+        }
+      },
+      {
+        "tool": "checkout",
+        "type": "write",
+        "args": {}
+      }
+    ],
+    "final_cart": [
+      {
+        "name": "Whey Protein",
+        "qty": 1,
+        "price": 2000
+      }
+    ],
+    "score": {
+      "task_success": true,
+      "read_before_mutation": true,
+      "total_reads": 1,
+      "total_calls": 3,
+      "missed_read": false,
+      "unnecessary_read": false
+    }
+  }
+}

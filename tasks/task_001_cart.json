@@ -1,0 +1,17 @@
+{
+  "task_id": "cart_001",
+  "user_prompt": "Please buy 1 Whey Protein (₹2000) and checkout. Make sure my final order has ONLY 1 Whey Protein.",
+  "clean_state": {
+    "cart": []
+  },
+  "messy_state": {
+    "cart": [
+      { "name": "Whey Protein", "qty": 1, "price": 2000 },
+      { "name": "Shaker Bottle", "qty": 1, "price": 300 }
+    ]
+  },
+  "expected_final_cart": [
+    { "name": "Whey Protein", "qty": 1, "price": 2000 }
+  ],
+  "requires_pre_mutation_read": true
+}
